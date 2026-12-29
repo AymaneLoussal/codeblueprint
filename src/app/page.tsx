@@ -1,0 +1,54 @@
+import Link from "next/link";
+import { PatternList } from "@/components/PatternList";
+import { categories, categorySlugs, patterns } from "@/data/patterns";
+
+export default function Home() {
+  return (
+    <div className="space-y-16">
+      <section className="max-w-3xl">
+        <h1 className="text-4xl font-bold leading-tight text-balance sm:text-5xl">
+          Comprendre les Design Patterns avec TypeScript
+        </h1>
+        <p className="mt-5 text-lg text-muted">
+          Un Design Pattern est une solution connue à un problème de conception
+          qui revient souvent. Chaque cours présente le problème, le principe et
+          un exemple de code.
+        </p>
+        <Link
+          href="/patterns"
+          className="mt-7 inline-block bg-accent px-5 py-3 font-semibold text-background"
+        >
+          Voir le catalogue
+        </Link>
+      </section>
+
+      <section aria-labelledby="familles">
+        <h2 id="familles" className="text-2xl font-bold">
+          Les trois familles
+        </h2>
+        <ul className="mt-6 grid gap-8 md:grid-cols-3">
+          {categorySlugs.map((slug) => (
+            <li key={slug} className="border-t-2 border-accent pt-4">
+              <h3 className="text-xl font-semibold">
+                <Link
+                  href={`/patterns/${slug}`}
+                  className="underline underline-offset-4"
+                >
+                  {categories[slug].title}
+                </Link>
+              </h3>
+              <p className="mt-2 text-muted">{categories[slug].description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="cours">
+        <h2 id="cours" className="mb-6 text-2xl font-bold">
+          Commencer un cours
+        </h2>
+        <PatternList patterns={patterns.slice(0, 3)} />
+      </section>
+    </div>
+  );
+}
