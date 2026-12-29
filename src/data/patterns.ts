@@ -60,6 +60,67 @@ console.log(first === second); // true`,
     ],
     useCases: ["Configuration de l'application", "Système de logs"],
   },
+  {
+    slug: "factory-method",
+    title: "Factory Method",
+    category: "creational",
+    summary: "Laisser les sous-classes choisir l'objet à créer.",
+    problem:
+      "Une application exporte des notes en CSV, puis on lui demande aussi du JSON. Si le code d'export crée lui-même chaque format, il faut le modifier à chaque nouveau besoin.",
+    principle:
+      "Une classe de base contient les étapes communes et appelle une méthode de création. Chaque sous-classe redéfinit cette méthode pour fournir le bon objet.",
+    codeExample: `interface Formatter {
+  format(names: string[]): string;
+}
+
+class CsvFormatter implements Formatter {
+  format(names: string[]) {
+    return names.join(";");
+  }
+}
+
+class JsonFormatter implements Formatter {
+  format(names: string[]) {
+    return JSON.stringify(names);
+  }
+}
+
+abstract class StudentExport {
+  protected abstract createFormatter(): Formatter;
+
+  run(names: string[]): string {
+    const sorted = [...names].sort();
+    return this.createFormatter().format(sorted);
+  }
+}
+
+class CsvExport extends StudentExport {
+  protected createFormatter() {
+    return new CsvFormatter();
+  }
+}
+
+class JsonExport extends StudentExport {
+  protected createFormatter() {
+    return new JsonFormatter();
+  }
+}
+
+console.log(new CsvExport().run(["Sara", "Ali"])); // Ali;Sara
+console.log(new JsonExport().run(["Sara", "Ali"])); // ["Ali","Sara"]`,
+    advantages: [
+      "On ajoute un format sans modifier l'export existant",
+      "Les étapes communes restent au même endroit",
+    ],
+    limits: [
+      "Chaque variante demande une nouvelle sous-classe",
+      "Trop lourd quand il n'existe qu'un seul type d'objet",
+    ],
+    useCases: [
+      "Export de fichiers",
+      "Création de composants selon la plateforme",
+    ],
+  },
 ];
 
 export function isCategory(value: string): value is Category {
