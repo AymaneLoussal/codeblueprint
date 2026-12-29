@@ -121,6 +121,49 @@ console.log(new JsonExport().run(["Sara", "Ali"])); // ["Ali","Sara"]`,
       "Création de composants selon la plateforme",
     ],
   },
+  {
+    slug: "adapter",
+    title: "Adapter",
+    category: "structural",
+    summary: "Faire collaborer deux interfaces incompatibles.",
+    problem:
+      "L'application affiche les températures en Celsius, mais le capteur installé fournit seulement des Fahrenheit. On ne peut pas modifier le code du capteur.",
+    principle:
+      "Un objet intermédiaire respecte l'interface attendue par l'application. Il appelle l'ancien objet et convertit le résultat.",
+    codeExample: `interface Thermometer {
+  getCelsius(): number;
+}
+
+// Classe externe que l'on ne peut pas modifier
+class OldSensor {
+  readFahrenheit(): number {
+    return 77;
+  }
+}
+
+class SensorAdapter implements Thermometer {
+  constructor(private readonly sensor: OldSensor) {}
+
+  getCelsius(): number {
+    return ((this.sensor.readFahrenheit() - 32) * 5) / 9;
+  }
+}
+
+function showTemperature(thermometer: Thermometer) {
+  console.log(thermometer.getCelsius() + " °C");
+}
+
+showTemperature(new SensorAdapter(new OldSensor())); // 25 °C`,
+    advantages: [
+      "On réutilise du code existant sans le changer",
+      "La conversion est isolée dans une seule classe",
+    ],
+    limits: [
+      "Une classe de plus à maintenir",
+      "Si l'on contrôle les deux côtés, changer l'interface est souvent plus simple",
+    ],
+    useCases: ["Bibliothèque externe", "Ancienne API à conserver"],
+  },
 ];
 
 export function isCategory(value: string): value is Category {
