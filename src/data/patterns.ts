@@ -164,6 +164,65 @@ showTemperature(new SensorAdapter(new OldSensor())); // 25 °C`,
     ],
     useCases: ["Bibliothèque externe", "Ancienne API à conserver"],
   },
+  {
+    slug: "decorator",
+    title: "Decorator",
+    category: "structural",
+    summary: "Ajouter un comportement à un objet sans modifier sa classe.",
+    problem:
+      "Un service charge des cours. On veut parfois garder les résultats en mémoire, parfois écrire un log, parfois faire les deux. Une sous-classe par combinaison devient vite ingérable.",
+    principle:
+      "Le décorateur a la même interface que l'objet qu'il enveloppe. Il lui transmet l'appel et ajoute son propre travail avant ou après.",
+    codeExample: `interface CourseService {
+  getTitle(id: number): string;
+}
+
+class BasicCourseService implements CourseService {
+  getTitle(id: number) {
+    return "Cours " + id;
+  }
+}
+
+class LogDecorator implements CourseService {
+  constructor(private readonly service: CourseService) {}
+
+  getTitle(id: number) {
+    console.log("Lecture du cours", id);
+    return this.service.getTitle(id);
+  }
+}
+
+class CacheDecorator implements CourseService {
+  private readonly cache = new Map<number, string>();
+
+  constructor(private readonly service: CourseService) {}
+
+  getTitle(id: number) {
+    const saved = this.cache.get(id);
+    if (saved !== undefined) return saved;
+
+    const title = this.service.getTitle(id);
+    this.cache.set(id, title);
+    return title;
+  }
+}
+
+const service = new CacheDecorator(
+  new LogDecorator(new BasicCourseService()),
+);
+
+service.getTitle(1); // affiche le log
+service.getTitle(1); // vient du cache, sans log`,
+    advantages: [
+      "Les comportements se combinent librement",
+      "Chaque classe garde une seule responsabilité",
+    ],
+    limits: [
+      "L'ordre des décorateurs peut changer le résultat",
+      "Une longue chaîne est difficile à déboguer",
+    ],
+    useCases: ["Cache", "Logs", "Contrôle d'accès"],
+  },
 ];
 
 export function isCategory(value: string): value is Category {
