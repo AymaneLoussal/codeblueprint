@@ -270,6 +270,54 @@ match.homeGoal(); // Tableau 2 - 0`,
     ],
     useCases: ["Événements d'interface", "Notifications en temps réel"],
   },
+  {
+    slug: "strategy",
+    title: "Strategy",
+    category: "behavioral",
+    summary: "Changer d'algorithme sans changer le code qui l'utilise.",
+    problem:
+      "Une boutique calcule les frais de livraison selon le mode choisi. Une longue suite de conditions grandit à chaque nouveau mode et devient difficile à tester.",
+    principle:
+      "Chaque calcul est placé dans une stratégie séparée, avec la même signature. La commande reçoit une stratégie et l'utilise sans connaître ses détails.",
+    codeExample: `type ShippingStrategy = (weightKg: number) => number;
+
+const standard: ShippingStrategy = (weightKg) => 20 + weightKg * 2;
+const express: ShippingStrategy = (weightKg) => 45 + weightKg * 4;
+const pickup: ShippingStrategy = () => 0;
+
+class Order {
+  constructor(
+    private readonly weightKg: number,
+    private shipping: ShippingStrategy,
+  ) {}
+
+  setShipping(shipping: ShippingStrategy) {
+    this.shipping = shipping;
+  }
+
+  getShippingPrice(): number {
+    return this.shipping(this.weightKg);
+  }
+}
+
+const order = new Order(5, standard);
+console.log(order.getShippingPrice()); // 30
+
+order.setShipping(express);
+console.log(order.getShippingPrice()); // 65
+
+order.setShipping(pickup);
+console.log(order.getShippingPrice()); // 0`,
+    advantages: [
+      "Chaque algorithme se teste séparément",
+      "On peut changer de comportement pendant l'exécution",
+    ],
+    limits: [
+      "Le code appelant doit choisir la bonne stratégie",
+      "Inutile pour une seule condition simple",
+    ],
+    useCases: ["Calcul de prix", "Tri", "Validation"],
+  },
 ];
 
 export function isCategory(value: string): value is Category {
