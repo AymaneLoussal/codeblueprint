@@ -5,6 +5,9 @@ import { categories, getPattern, patterns } from "@/data/patterns";
 
 type Props = PageProps<"/patterns/[category]/[slug]">;
 
+// Une URL absente de generateStaticParams renvoie une vraie page 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return patterns.map(({ category, slug }) => ({ category, slug }));
 }

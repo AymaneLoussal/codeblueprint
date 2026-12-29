@@ -11,6 +11,9 @@ import {
 
 type Props = PageProps<"/patterns/[category]">;
 
+// Une URL absente de generateStaticParams renvoie une vraie page 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return categorySlugs.map((category) => ({ category }));
 }
