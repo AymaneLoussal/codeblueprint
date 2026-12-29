@@ -8,12 +8,8 @@ import {
   getPatternsByCategory,
   isCategory,
 } from "@/data/patterns";
-import { createMetadata } from "@/lib/metadata";
 
 type Props = PageProps<"/patterns/[category]">;
-
-// Une URL absente de generateStaticParams renvoie une vraie page 404.
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return categorySlugs.map((category) => ({ category }));
@@ -24,11 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isCategory(category)) notFound();
 
   const { title, description } = categories[category];
-  return createMetadata({
-    title: `Patterns ${title}`,
-    description,
-    path: `/patterns/${category}`,
-  });
+  return { title: `Patterns ${title}`, description };
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -46,7 +38,7 @@ export default async function CategoryPage({ params }: Props) {
           { label: title },
         ]}
       />
-      <h1 className="text-4xl font-bold">{`Patterns ${title}`}</h1>
+      <h1 className="text-4xl font-bold">Patterns {title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">{description}</p>
       <section aria-labelledby="cours" className="mt-10">
         <h2 id="cours" className="mb-5 text-2xl font-bold">

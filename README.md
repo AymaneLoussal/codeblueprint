@@ -1,84 +1,36 @@
-# CodeBlueprint
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Site éducatif gratuit sur les Design Patterns, développé avec Next.js et TypeScript. Il présente six patterns répartis en trois familles : Creational, Structural et Behavioral.
+## Getting Started
 
-## Installation
-
-Prérequis : Node.js 20.9 ou plus récent.
+First, run the development server:
 
 ```bash
-git clone https://github.com/AymaneLoussal/codeblueprint.git
-cd codeblueprint
-npm install
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-Le site est disponible sur http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-| Commande        | Rôle                          |
-| --------------- | ----------------------------- |
-| `npm run dev`   | Serveur de développement      |
-| `npm run build` | Build de production           |
-| `npm run start` | Lancer le build de production |
-| `npm run lint`  | Vérifier le code avec ESLint  |
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-### Adresse publique
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Les URLs canonical, le sitemap et Open Graph ont besoin de l'adresse du site. En dehors de Vercel, la définir avant le build dans `.env.local` :
+## Learn More
 
-```bash
-NEXT_PUBLIC_SITE_URL=https://mon-site.example
-```
+To learn more about Next.js, take a look at the following resources:
 
-## Organisation
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-```text
-src/
-├── app/                 Pages, layout, sitemap.ts, robots.ts, image Open Graph
-│   └── patterns/        Catalogue, [category] et [slug]
-├── components/          Composants serveur
-│   └── motion/          Composants client pour les animations
-├── data/patterns.ts     Contenu des cours et des catégories
-├── lib/                 Adresse du site et métadonnées partagées
-└── types/pattern.ts     Types TypeScript
-```
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-Pour ajouter un cours, il suffit d'ajouter un objet dans `src/data/patterns.ts`. Sa page, sa carte, ses métadonnées et son entrée dans le sitemap sont créées au build.
+## Deploy on Vercel
 
-## Choix SEO
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-- Titre et description uniques par page, avec `generateMetadata` sur les routes dynamiques.
-- URL canonical et Open Graph sur chaque page.
-- Données JSON-LD `TechArticle` et `BreadcrumbList` sur les cours.
-- `sitemap.xml` et `robots.txt` générés depuis les données du site.
-- Liens internes : menu, fil d'Ariane, cartes et cours de la même famille.
-- Une URL inconnue renvoie un vrai statut 404 grâce à `dynamicParams = false`.
-
-## Performance
-
-- Toutes les pages sont prérendues au build avec `generateStaticParams`.
-- Le contenu utilise des Server Components. Seules les animations sont des Client Components.
-- Les fonctions d'animation de Motion sont chargées à part avec `LazyMotion`.
-- Polices avec `next/font` et image avec `next/image`.
-
-## Accessibilité et animations
-
-- Navigation clavier, focus visibles et lien « Aller au contenu ».
-- Les animations déplacent seulement les blocs : le texte reste toujours visible.
-- La préférence `prefers-reduced-motion` est respectée.
-
-## Audit Lighthouse
-
-L'audit se fait sur le build de production, pour l'accueil et une page de cours :
-
-```bash
-npm run build
-npm run start
-```
-
-Dans un autre terminal :
-
-```bash
-npx lighthouse http://localhost:3000 --view
-npx lighthouse http://localhost:3000/patterns/creational/singleton --view
-```
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
