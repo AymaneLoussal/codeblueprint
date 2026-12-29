@@ -223,6 +223,53 @@ service.getTitle(1); // vient du cache, sans log`,
     ],
     useCases: ["Cache", "Logs", "Contrôle d'accès"],
   },
+  {
+    slug: "observer",
+    title: "Observer",
+    category: "behavioral",
+    summary: "Prévenir automatiquement plusieurs objets d'un changement.",
+    problem:
+      "Quand une équipe marque, le tableau d'affichage et l'application mobile doivent se mettre à jour. Le match ne devrait pas connaître tous les écrans qui suivent le score.",
+    principle:
+      "Les objets intéressés s'abonnent au sujet. À chaque changement, le sujet appelle tous ses abonnés, sans savoir ce qu'ils font de l'information.",
+    codeExample: `type ScoreListener = (home: number, away: number) => void;
+
+class FootballMatch {
+  private home = 0;
+  private away = 0;
+  private readonly listeners = new Set<ScoreListener>();
+
+  subscribe(listener: ScoreListener): () => void {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  homeGoal() {
+    this.home += 1;
+    this.listeners.forEach((listener) => listener(this.home, this.away));
+  }
+}
+
+const match = new FootballMatch();
+
+match.subscribe((home, away) => console.log("Tableau", home, "-", away));
+const stopMobile = match.subscribe(() => console.log("But !"));
+
+match.homeGoal(); // Tableau 1 - 0, puis But !
+stopMobile();
+match.homeGoal(); // Tableau 2 - 0`,
+    advantages: [
+      "Le sujet ne dépend pas de ses abonnés",
+      "On peut s'abonner ou se désabonner pendant l'exécution",
+    ],
+    limits: [
+      "Un abonnement oublié peut créer une fuite de mémoire",
+      "L'enchaînement des mises à jour est parfois difficile à suivre",
+    ],
+    useCases: ["Événements d'interface", "Notifications en temps réel"],
+  },
 ];
 
 export function isCategory(value: string): value is Category {
