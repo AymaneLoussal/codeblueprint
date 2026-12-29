@@ -11,7 +11,10 @@ export function Header() {
         <nav aria-label="Navigation principale">
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             <li>
-              <Link href="/patterns" className="inline-block py-1 hover:text-accent">
+              <Link
+                href="/patterns"
+                className="inline-block py-1 hover:text-accent"
+              >
                 Catalogue
               </Link>
             </li>
