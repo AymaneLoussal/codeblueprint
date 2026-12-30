@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Reveal } from "@/components/motion/Reveal";
 import { PatternList } from "@/components/PatternList";
 import {
   categories,
@@ -40,26 +41,28 @@ export default function Home() {
         </Link>
       </section>
 
-      <section aria-labelledby="familles">
-        <h2 id="familles" className="text-2xl font-bold">
-          Les trois familles
-        </h2>
-        <ul className="mt-6 grid gap-8 md:grid-cols-3">
-          {categorySlugs.map((slug) => (
-            <li key={slug} className="border-t-2 border-accent pt-4">
-              <h3 className="text-xl font-semibold">
-                <Link
-                  href={`/patterns/${slug}`}
-                  className="underline underline-offset-4"
-                >
-                  {categories[slug].title}
-                </Link>
-              </h3>
-              <p className="mt-2 text-muted">{categories[slug].description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Reveal>
+        <section aria-labelledby="familles">
+          <h2 id="familles" className="text-2xl font-bold">
+            Les trois familles
+          </h2>
+          <ul className="mt-6 grid gap-8 md:grid-cols-3">
+            {categorySlugs.map((slug) => (
+              <li key={slug} className="border-t-2 border-accent pt-4">
+                <h3 className="text-xl font-semibold">
+                  <Link
+                    href={`/patterns/${slug}`}
+                    className="underline underline-offset-4"
+                  >
+                    {categories[slug].title}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-muted">{categories[slug].description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Reveal>
 
       <section aria-labelledby="cours">
         <h2 id="cours" className="mb-6 text-2xl font-bold">

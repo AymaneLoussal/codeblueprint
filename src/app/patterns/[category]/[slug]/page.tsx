@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { CourseJsonLd } from "@/components/CourseJsonLd";
+import { Reveal } from "@/components/motion/Reveal";
 import { PatternList } from "@/components/PatternList";
 import {
   categories,
@@ -94,9 +95,11 @@ export default async function PatternPage({ params }: Props) {
             <code>{pattern.codeExample}</code>
           </pre>
         </section>
-        <ListSection title="Avantages" items={pattern.advantages} />
-        <ListSection title="Limites" items={pattern.limits} />
-        <ListSection title="Cas d'utilisation" items={pattern.useCases} />
+        <Reveal className="space-y-10">
+          <ListSection title="Avantages" items={pattern.advantages} />
+          <ListSection title="Limites" items={pattern.limits} />
+          <ListSection title="Cas d'utilisation" items={pattern.useCases} />
+        </Reveal>
       </article>
       {related.length > 0 && (
         <section aria-labelledby="suite" className="mt-16">
