@@ -9,9 +9,12 @@ export function Header() {
           CodeBlueprint
         </Link>
         <nav aria-label="Navigation principale">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+          <ul className="flex flex-wrap gap-x-3 text-sm sm:gap-x-5 sm:text-base">
             <li>
-              <Link href="/patterns" className="inline-block py-1 hover:text-accent">
+              <Link
+                href="/patterns"
+                className="inline-block py-2 hover:text-accent"
+              >
                 Catalogue
               </Link>
             </li>
@@ -19,7 +22,7 @@ export function Header() {
               <li key={slug}>
                 <Link
                   href={`/patterns/${slug}`}
-                  className="inline-block py-1 hover:text-accent"
+                  className="inline-block py-2 hover:text-accent"
                 >
                   {categories[slug].title}
                 </Link>
