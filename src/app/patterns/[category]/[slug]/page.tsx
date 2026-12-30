@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { categories, getPattern, patterns } from "@/data/patterns";
+import {
+  categories,
+  getPattern,
+  getPatternPath,
+  patterns,
+} from "@/data/patterns";
+import { createMetadata } from "@/lib/metadata";
 
 type Props = PageProps<"/patterns/[category]/[slug]">;
 
@@ -17,7 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pattern = getPattern(category, slug);
   if (!pattern) notFound();
 
-  return { title: `${pattern.title} en TypeScript`, description: pattern.summary };
+  return createMetadata({
+    title: `${pattern.title} en TypeScript`,
+    description: `${pattern.summary} Cours avec exemple TypeScript, avantages, limites et cas d'utilisation.`,
+    path: getPatternPath(pattern),
+    type: "article",
+  });
 }
 
 function ListSection({ title, items }: { title: string; items: string[] }) {

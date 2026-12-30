@@ -333,3 +333,7 @@ export function getPattern(category: string, slug: string) {
     (pattern) => pattern.category === category && pattern.slug === slug,
   );
 }
+
+export function getPatternPath({ category, slug }: Pattern) {
+  return `/patterns/${category}/${slug}`;
+}

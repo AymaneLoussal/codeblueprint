@@ -8,6 +8,7 @@ import {
   getPatternsByCategory,
   isCategory,
 } from "@/data/patterns";
+import { createMetadata } from "@/lib/metadata";
 
 type Props = PageProps<"/patterns/[category]">;
 
@@ -23,7 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isCategory(category)) notFound();
 
   const { title, description } = categories[category];
-  return { title: `Patterns ${title}`, description };
+  return createMetadata({
+    title: `Patterns ${title}`,
+    description,
+    path: `/patterns/${category}`,
+  });
 }
 
 export default async function CategoryPage({ params }: Props) {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/data/patterns";
+import { categories, getPatternPath } from "@/data/patterns";
 import type { Pattern } from "@/types/pattern";
 
 export function PatternCard({ pattern }: { pattern: Pattern }) {
@@ -7,7 +7,7 @@ export function PatternCard({ pattern }: { pattern: Pattern }) {
     <article className="relative flex h-full flex-col gap-2 border border-line bg-surface p-5 hover:border-accent">
       <h3 className="text-xl font-semibold">
         <Link
-          href={`/patterns/${pattern.category}/${pattern.slug}`}
+          href={getPatternPath(pattern)}
           className="after:absolute after:inset-0"
         >
           {pattern.title}

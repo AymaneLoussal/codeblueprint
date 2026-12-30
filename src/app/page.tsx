@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PatternList } from "@/components/PatternList";
 import { categories, categorySlugs, patterns } from "@/data/patterns";
+import { createMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = createMetadata({
+  title: "Cours sur les Design Patterns en TypeScript",
+  description:
+    "Des cours gratuits pour comprendre les Design Patterns : problème, principe, exemple TypeScript, avantages et limites.",
+  path: "/",
+});
 
 export default function Home() {
   return (
