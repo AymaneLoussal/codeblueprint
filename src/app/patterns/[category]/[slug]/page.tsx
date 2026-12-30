@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { CourseJsonLd } from "@/components/CourseJsonLd";
+import { PatternList } from "@/components/PatternList";
 import {
   categories,
   getPattern,
   getPatternPath,
+  getPatternsByCategory,
   patterns,
 } from "@/data/patterns";
 import { createMetadata } from "@/lib/metadata";
@@ -50,6 +52,10 @@ export default async function PatternPage({ params }: Props) {
   const pattern = getPattern(category, slug);
   if (!pattern) notFound();
 
+  const related = getPatternsByCategory(pattern.category).filter(
+    (item) => item.slug !== pattern.slug,
+  );
+
   return (
     <>
       <CourseJsonLd pattern={pattern} />
@@ -92,6 +98,14 @@ export default async function PatternPage({ params }: Props) {
         <ListSection title="Limites" items={pattern.limits} />
         <ListSection title="Cas d'utilisation" items={pattern.useCases} />
       </article>
+      {related.length > 0 && (
+        <section aria-labelledby="suite" className="mt-16">
+          <h2 id="suite" className="mb-5 text-2xl font-bold">
+            Dans la même famille
+          </h2>
+          <PatternList patterns={related} />
+        </section>
+      )}
     </>
   );
 }

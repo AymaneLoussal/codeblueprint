@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PatternList } from "@/components/PatternList";
-import { categories, categorySlugs, patterns } from "@/data/patterns";
+import {
+  categories,
+  categorySlugs,
+  getPatternsByCategory,
+} from "@/data/patterns";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
@@ -10,6 +14,11 @@ export const metadata: Metadata = createMetadata({
     "Des cours gratuits pour comprendre les Design Patterns : problème, principe, exemple TypeScript, avantages et limites.",
   path: "/",
 });
+
+// Un cours par famille
+const featured = categorySlugs.flatMap((slug) =>
+  getPatternsByCategory(slug).slice(0, 1),
+);
 
 export default function Home() {
   return (
@@ -56,7 +65,7 @@ export default function Home() {
         <h2 id="cours" className="mb-6 text-2xl font-bold">
           Commencer un cours
         </h2>
-        <PatternList patterns={patterns.slice(0, 3)} />
+        <PatternList patterns={featured} />
       </section>
     </div>
   );

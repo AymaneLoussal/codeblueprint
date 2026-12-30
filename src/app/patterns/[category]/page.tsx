@@ -46,7 +46,7 @@ export default async function CategoryPage({ params }: Props) {
           { label: title },
         ]}
       />
-      <h1 className="text-4xl font-bold">Patterns {title}</h1>
+      <h1 className="text-4xl font-bold">{`Patterns ${title}`}</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">{description}</p>
       <section aria-labelledby="cours" className="mt-10">
         <h2 id="cours" className="mb-5 text-2xl font-bold">
