@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { CourseJsonLd } from "@/components/CourseJsonLd";
 import {
   categories,
   getPattern,
@@ -51,6 +52,7 @@ export default async function PatternPage({ params }: Props) {
 
   return (
     <>
+      <CourseJsonLd pattern={pattern} />
       <Breadcrumb
         items={[
           { label: "Accueil", href: "/" },
