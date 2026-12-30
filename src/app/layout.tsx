@@ -35,13 +35,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:p-3"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:bg-accent focus:px-4 focus:py-3 focus:font-semibold focus:text-background"
         >
           Aller au contenu
         </a>
         <Header />
         <main
           id="contenu"
+          tabIndex={-1}
           className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14"
         >
           <MotionProvider>{children}</MotionProvider>
