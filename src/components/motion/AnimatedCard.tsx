@@ -5,7 +5,7 @@ import * as m from "motion/react-m";
 export function AnimatedCard({ children }: { children: React.ReactNode }) {
   return (
     <m.div
-      className="h-full"
+      className="h-full motion-reduce:transform-none!"
       initial={{ y: 20 }}
       whileInView={{ y: 0 }}
       whileHover={{ y: -5 }}

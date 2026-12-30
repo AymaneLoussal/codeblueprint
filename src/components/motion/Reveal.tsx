@@ -5,10 +5,10 @@ import * as m from "motion/react-m";
 type Props = { children: React.ReactNode; className?: string };
 
 // Seule la position est animée : le texte reste visible même sans JavaScript.
-export function Reveal({ children, className }: Props) {
+export function Reveal({ children, className = "" }: Props) {
   return (
     <m.div
-      className={className}
+      className={`motion-reduce:transform-none! ${className}`}
       initial={{ y: 28 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true }}
