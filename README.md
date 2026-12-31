@@ -84,3 +84,14 @@ Dans un autre terminal :
 npx lighthouse http://localhost:3000 --output html --output-path ./docs/lighthouse/accueil.html
 npx lighthouse http://localhost:3000/patterns/creational/singleton --output html --output-path ./docs/lighthouse/singleton.html
 ```
+
+### Mesures du 31 décembre 2026
+
+Audit mobile avec Lighthouse 13.9.1, sur le build de production en local.
+
+| Page            | Performance | Accessibilité | Bonnes pratiques | SEO | LCP   | TBT    | CLS |
+| --------------- | ----------- | ------------- | ---------------- | --- | ----- | ------ | --- |
+| Accueil         | 99          | 100           | 100              | 100 | 1,0 s | 100 ms | 0   |
+| Cours Singleton | 98          | 100           | 100              | 100 | 0,8 s | 160 ms | 0   |
+
+Les rapports complets sont dans `docs/lighthouse/`.
