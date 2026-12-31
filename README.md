@@ -95,3 +95,7 @@ Audit mobile avec Lighthouse 13.9.1, sur le build de production en local.
 | Cours Singleton | 98          | 100           | 100              | 100 | 0,8 s | 160 ms | 0   |
 
 Les rapports complets sont dans `docs/lighthouse/`.
+
+### Correction après le premier audit
+
+Le premier audit, le 29 décembre, signalait que l'image principale de l'accueil n'était pas prioritaire. Après l'ajout de `fetchPriority="high"`, le LCP mesuré est passé de 1,8 s à 1,0 s.
