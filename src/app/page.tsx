@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { PatternList } from "@/components/PatternList";
@@ -24,21 +25,32 @@ const featured = categorySlugs.flatMap((slug) =>
 export default function Home() {
   return (
     <div className="space-y-16">
-      <section className="max-w-3xl">
-        <h1 className="text-4xl font-bold leading-tight text-balance sm:text-5xl">
-          Comprendre les Design Patterns avec TypeScript
-        </h1>
-        <p className="mt-5 text-lg text-muted">
-          Un Design Pattern est une solution connue à un problème de conception
-          qui revient souvent. Chaque cours présente le problème, le principe et
-          un exemple de code.
-        </p>
-        <Link
-          href="/patterns"
-          className="mt-7 inline-block bg-accent px-5 py-3 font-semibold text-background"
-        >
-          Voir le catalogue
-        </Link>
+      <section className="grid items-center gap-10 lg:grid-cols-[3fr_2fr]">
+        <div>
+          <h1 className="text-4xl font-bold leading-tight text-balance sm:text-5xl">
+            Comprendre les Design Patterns avec TypeScript
+          </h1>
+          <p className="mt-5 text-lg text-muted">
+            Un Design Pattern est une solution connue à un problème de
+            conception qui revient souvent. Chaque cours présente le problème,
+            le principe et un exemple de code.
+          </p>
+          <Link
+            href="/patterns"
+            className="mt-7 inline-block bg-accent px-5 py-3 font-semibold text-background"
+          >
+            Voir le catalogue
+          </Link>
+        </div>
+        <Image
+          src="/pattern-diagram.svg"
+          alt="Schéma d'un pattern : un client utilise une interface, réalisée par deux classes."
+          width={480}
+          height={360}
+          preload
+          fetchPriority="high"
+          className="h-auto w-full"
+        />
       </section>
 
       <Reveal>
@@ -57,7 +69,9 @@ export default function Home() {
                     {categories[slug].title}
                   </Link>
                 </h3>
-                <p className="mt-2 text-muted">{categories[slug].description}</p>
+                <p className="mt-2 text-muted">
+                  {categories[slug].description}
+                </p>
               </li>
             ))}
           </ul>
